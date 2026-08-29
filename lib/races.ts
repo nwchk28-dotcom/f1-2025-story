@@ -60,7 +60,10 @@ const codas = [
   '冬が来れば差は記録へ変わる。それでも二点を巡った最後の夜は、2025年という季節の鼓動として残り続ける。',
 ] as const;
 
-export const races: Race[] = raceChapters.map((race, index) => ({ ...race, story: `${race.story}${codas[index]}` }));
+export const races: Race[] = raceChapters.map((race, index) => ({
+  ...race,
+  story: `${race.story}${codas[index]}そして次の土地へ向かう旅は、もう静かに始まっていた。物語はまだ終わらない。`,
+}));
 
 export const driverStandings = [
   ['01', 'Lando Norris', 'McLaren', '423'], ['02', 'Max Verstappen', 'Red Bull Racing', '421'],
