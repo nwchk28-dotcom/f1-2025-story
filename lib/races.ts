@@ -1,12 +1,22 @@
 export type Race = {
   round: number; slug: string; country: string; city: string; date: string;
   title: string; podium: [string, string, string]; image: string; imageAlt: string;
-  imageCredit: string; story: string;
+  imageCredit: string; imageSourceUrl: string; imageAuthor: string;
+  imageLicense: string; imageLicenseUrl: string; imagePosition: string;
+  imagePositionMobile: string; imageOverlay: number;
+  imageKind: 'person' | 'podium' | 'race' | 'grid'; imageReason: string; story: string;
 };
 
 const unsplash = (id: string) => `${import.meta.env.BASE_URL}images/${id}.jpg`;
+const localImage = (round: number) => `${import.meta.env.BASE_URL}images/race-${String(round).padStart(2, '0')}.jpg`;
+const commonsPage = (file: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file).replace(/%20/g, '_')}`;
+const ccBySa40 = 'https://creativecommons.org/licenses/by-sa/4.0/';
+const ccBy40 = 'https://creativecommons.org/licenses/by/4.0/';
+const ccBy20 = 'https://creativecommons.org/licenses/by/2.0/';
+const cc0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
+const pdDhs = 'https://commons.wikimedia.org/wiki/Template:PD-USGov-DHS';
 
-const raceChapters: Race[] = [
+const raceChapters: Omit<Race, 'imageSourceUrl' | 'imageAuthor' | 'imageLicense' | 'imageLicenseUrl' | 'imagePosition' | 'imagePositionMobile' | 'imageOverlay' | 'imageKind' | 'imageReason'>[] = [
   { round: 1, slug: 'australia', country: 'AUSTRALIA', city: 'MELBOURNE', date: '16 MAR 2025', title: '雨が選んだ、最初の勝者。', podium: ['Lando Norris', 'Max Verstappen', 'George Russell'], image: unsplash('photo-1504215680853-026ed2a45def'), imageAlt: '雨に濡れた都市の道路', imageCredit: 'Campbell / Unsplash', story: '灰色の雲がアルバート・パークを覆い、開幕戦の朝は静かな緊張を抱えていた。ポールから飛び出したランド・ノリスの背後には、母国で初勝利を狙うオスカー・ピアストリと、王者マックス・フェルスタッペンが影のように続く。雨脚が強まった瞬間、二台のマクラーレンはそろって芝へ逃げた。ノリスは辛うじて立て直してピットへ滑り込み、ピアストリは最終手前で止まった。順位は揺れ、セーフティカーが何度も物語を切り分ける。それでも再開後、ノリスはフェルスタッペンを一秒以内に従えながら、濡れた白線を踏まなかった。残り周回が減るたび、スタンドの息遣いは細くなる。チェッカーまでの0.895秒は、勝者にとって永遠ほど長かった。雨が上がったメルボルンで、2025年最初の答えはパパイヤ色に染まった。' },
   { round: 2, slug: 'china', country: 'CHINA', city: 'SHANGHAI', date: '23 MAR 2025', title: '静けさの中で、主役は変わる。', podium: ['Oscar Piastri', 'Lando Norris', 'George Russell'], image: unsplash('photo-1518005020951-eccb494ad742'), imageAlt: '夜の上海を思わせる高層建築', imageCredit: 'Denys Nevozhai / Unsplash', story: '上海の巨大なスタンドに朝の光が差し込み、オスカー・ピアストリは先頭のグリッドで静かに呼吸を整えた。前日のスプリントではルイス・ハミルトンがフェラーリ移籍後初の勝利を飾ったが、日曜の主役は別にいた。スタートからピアストリは無駄なく先頭を守り、タイヤをいたわりながら逃げる。後方ではランド・ノリスがジョージ・ラッセルをかわし、二台のマクラーレンが隊列を作った。終盤、ノリスのブレーキに不安が忍び寄っても、その順序は崩れない。ピアストリは声を荒らげることなく、上海の長い右旋回を精密に刻み続けた。チェッカーの向こうで待っていたのは、彼の今季初勝利とマクラーレンのワンツー。華やかだったフェラーリの土曜は、レース後の二台失格で暗転した。歓喜と失望が同じ夜に同居し、若い挑戦者が静かに王座への歩みを始めた。' },
   { round: 3, slug: 'japan', country: 'JAPAN', city: 'SUZUKA', date: '06 APR 2025', title: '桜の下、王者は譲らない。', podium: ['Max Verstappen', 'Lando Norris', 'Oscar Piastri'], image: unsplash('photo-1524413840807-0c3cb6fa808d'), imageAlt: '春の日本を象徴する桜', imageCredit: 'Galina Savina / Unsplash', story: '鈴鹿の山あいに桜が残り、冷たい風が八の字のコースを抜けていった。予選でマックス・フェルスタッペンが奪ったポールは、速さだけでは説明できない一周だった。決勝でも彼は、すぐ後ろに二台のマクラーレンを置いたまま、わずかな隙も見せない。ピット出口ではランド・ノリスと並び、白線の外へ押し出されたと訴える場面もあった。しかし審議は動かず、勝負は再び時計の上に戻る。ノリスは近づき、オスカー・ピアストリも背後から機会をうかがう。それでも鈴鹿は追い抜きを簡単には許さない。130Rを抜けるたび、フェルスタッペンの青い影は同じ軌跡をなぞった。差は最後まで1.423秒。桜色の週末にパパイヤの包囲網を退け、王者はシーズン初勝利をつかむ。速い車だけが勝つのではない。譲らない一周を積み重ねた者が勝つのだと、日本のコースが語っていた。' },
@@ -31,6 +41,35 @@ const raceChapters: Race[] = [
   { round: 22, slug: 'las-vegas', country: 'UNITED STATES', city: 'LAS VEGAS', date: '22 NOV 2025', title: '光の街で、二台が消える。', podium: ['Max Verstappen', 'George Russell', 'Kimi Antonelli'], image: unsplash('photo-1500530855697-b586d89ba3ee'), imageAlt: 'ラスベガスを思わせる夜の光', imageCredit: 'Joshua Sortino / Unsplash', story: 'ネオンが濡れた路面に溶け、ラスベガスの夜は現実より明るく見えた。ポールのランド・ノリスはスタートでマックス・フェルスタッペンを強く牽制するが、ブレーキングで外へ膨らむ。王者は内側を抜け、そのまま首位を奪った。冷えた市街地でタイヤを働かせ、ジョージ・ラッセル以下との差を着実に広げる。ノリスとオスカー・ピアストリは二位と四位でチェッカーを受け、タイトル争いを前進させたはずだった。だが深夜、検査室から物語が反転する。二台のマクラーレンはスキッドブロックの摩耗が規定値を下回り、ともに失格。積み上げた点は光のように消えた。フェルスタッペンはノリスとの差を24点まで縮め、ピアストリと同点で最後の二戦へ向かう。何でも手に入るように見える街で、二台がすべてを失った夜。王者だけが、消えなかった可能性を抱えて砂漠を去った。' },
   { round: 23, slug: 'qatar', country: 'QATAR', city: 'LUSAIL', date: '30 NOV 2025', title: '選ばなかった一周の代償。', podium: ['Max Verstappen', 'Oscar Piastri', 'Carlos Sainz'], image: unsplash('photo-1500534623283-312aade485b7'), imageAlt: 'ルサイルを思わせる砂漠の夜', imageCredit: 'Federico Gutierrez / Unsplash', story: 'ルサイルの照明の下、オスカー・ピアストリはスプリントを勝ち、決勝もポールから先頭に立った。七周目にセーフティカーが入ると、ほぼ全車がピットへ向かう。しかしマクラーレンは二台をコースに残す。タイヤの使用周回が制限された夜、その選択は後になって重い代償へ変わった。マックス・フェルスタッペンは早い停止を生かし、必要な二回目を終えて実質的な首位を得る。ピアストリは速さで追うが届かず、ランド・ノリスは終盤に順位を戻して四位。カルロス・サインツはウィリアムズで今季二度目の表彰台をつかんだ。フェルスタッペンの勝利により、三人全員が王座の可能性を残して最終戦へ進む。ノリス26点リード、フェルスタッペンが追い、ピアストリも消えてはいない。選ばなかった一度のピットストップが、シーズン全体を最後の日曜まで連れていった。' },
   { round: 24, slug: 'abu-dhabi', country: 'ABU DHABI', city: 'YAS MARINA', date: '07 DEC 2025', title: '二点差の夜明け。', podium: ['Max Verstappen', 'Oscar Piastri', 'Lando Norris'], image: unsplash('photo-1512453979798-5ea266f8880c'), imageAlt: 'アブダビを思わせる夕暮れの都市', imageCredit: 'ZQ Lee / Unsplash', story: 'ヤス・マリーナの夕陽が沈むとき、三人にまだ王者の可能性が残っていた。ポールのマックス・フェルスタッペンは、勝つ以外の計算を捨てて先頭を走る。オスカー・ピアストリは一周目にランド・ノリスをかわし、二位へ。ノリスに必要なのは表彰台だった。彼は背後の圧力と、前方で遠ざかる二台を同時に見ながら、三位を守る。フェルスタッペンが今季八勝目のチェッカーを受け、ピアストリが続く。そして12.594秒後、ノリスがフィニッシュラインを越えた。423対421。わずか二点で、彼は初の世界王者になる。開幕の雨、チームメイトとの接触、失格、迷い、そのすべてが最後の三位へつながっていた。花火が夜空を覆い、マクラーレンの仲間が彼を囲む。最速だった一日を勝者が手にし、最も多く積み重ねた一年を王者が手にする。24の物語は、二点という細い線の上で、ようやく一つになった。' },
+];
+
+type RacePhoto = Pick<Race, 'image' | 'imageAlt' | 'imageCredit' | 'imageSourceUrl' | 'imageAuthor' | 'imageLicense' | 'imageLicenseUrl' | 'imagePosition' | 'imagePositionMobile' | 'imageOverlay' | 'imageKind' | 'imageReason'>;
+const photo = (round: number, file: string, imageAlt: string, imageAuthor: string, imageLicense: string, imageLicenseUrl: string, imageKind: Race['imageKind'], imageReason: string, imagePosition: string, imagePositionMobile: string, imageOverlay: number): RacePhoto => ({ image: localImage(round), imageAlt, imageCredit: `${imageAuthor} / Wikimedia Commons · ${imageLicense}`, imageSourceUrl: commonsPage(file), imageAuthor, imageLicense, imageLicenseUrl, imageKind, imageReason, imagePosition, imagePositionMobile, imageOverlay });
+const racePhotos: RacePhoto[] = [
+  photo(1, '2024 British Grand Prix, drivers parade (6).jpg', 'ドライバーズパレードで観客に応えるランド・ノリス', 'Jen Ross', 'CC BY 2.0', ccBy20, 'person', '開幕勝利をつかんだノリス本人の表情を主役にするため', '68% 32%', '60% 24%', .66),
+  photo(2, 'Oscar Piastri 2025.jpg', '2025年オーストラリアGPでファンと交流するオスカー・ピアストリ', 'Parkasity', 'CC BY-SA 4.0', ccBySa40, 'person', '上海で主役へ変わったピアストリ本人を示すため', '66% 30%', '55% 22%', .68),
+  photo(3, '2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3973 by Stepro (headshot).jpg', '表彰台に立つマックス・フェルスタッペンのクローズアップ', 'Steffen Prößdorf', 'CC BY-SA 4.0', ccBySa40, 'person', '包囲を退けた王者の集中を人物写真で表すため', '66% 26%', '55% 20%', .66),
+  photo(4, '2025 ImolaGP Oscar Piastri.jpg', '2025年イモラで走行するオスカー・ピアストリのマクラーレン', 'Buczkowiak94', 'CC BY 4.0', ccBy40, 'race', 'バーレーンでの完璧な走りを同年のピアストリ車で表すため', '58% center', '62% 30%', .62),
+  photo(5, 'Piastri 2025 Espagne Grand Prix (cropped).jpg', '2025年スペインGPで疾走するオスカー・ピアストリ', 'Roro00713', 'CC0 1.0', cc0, 'race', '選手権首位を奪ったピアストリの速度を示すため', '60% center', '64% 30%', .6),
+  photo(6, 'The first three rows of the grid ahead of the race start miami gp 2025.jpg', '2025年マイアミGP決勝スタート前の先頭グリッド', 'Bassfish22', 'CC BY-SA 4.0', ccBySa40, 'grid', 'マイアミで二台のマクラーレンが支配したレースの出発点を示すため', '52% center', '55% 28%', .72),
+  photo(7, 'FIA F1 Imola 2025 No. 1 Verstappen (2).jpg', '2025年イモラを走るマックス・フェルスタッペンのレッドブル', 'Jen Ross', 'CC BY 4.0', ccBy40, 'race', 'イモラで一瞬の隙を突いた勝者の当該GP走行写真のため', '58% center', '62% 30%', .62),
+  photo(8, '2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3975 by Stepro.jpg', '優勝後の表彰台に立つランド・ノリス', 'Steffen Prößdorf', 'CC BY-SA 4.0', ccBySa40, 'podium', 'モナコで夢をかなえたノリスの勝者としての姿を示すため', '70% 28%', '58% 20%', .66),
+  photo(9, '2025 Japan GP - McLaren - Oscar Piastri - FP1 (2).jpg', '2025年日本GPで走るオスカー・ピアストリのマクラーレン', 'Liauzh', 'CC BY-SA 4.0', ccBySa40, 'race', 'スペインで秩序を築いたピアストリ車の同年走行写真のため', '58% center', '64% 29%', .6),
+  photo(10, 'George Russell, Silverstone 2021 (51350033659) (cropped).jpg', 'シルバーストンで撮影されたジョージ・ラッセルのポートレート', 'Jen Ross', 'CC BY 2.0', ccBy20, 'person', 'カナダを制したラッセル本人を中心に置くため', '54% 32%', '50% 22%', .66),
+  photo(11, 'FIA F1 Austria 2025 Nr. 4 Norris.jpg', '2025年オーストリアGPを走るランド・ノリス', 'Jen Ross', 'CC BY 4.0', ccBy40, 'race', 'カナダの謝罪から勝利へ戻った当該GPのノリス車を示すため', '58% center', '62% 30%', .62),
+  photo(12, '2026 Chinese GP - Nico Hulkenberg.jpg', 'レーシングスーツ姿のニコ・ヒュルケンベルグ', 'Liauzh', 'CC BY 4.0', ccBy40, 'person', '239戦目で初表彰台を得たヒュルケンベルグ本人を称えるため', '68% 28%', '56% 20%', .68),
+  photo(13, '2025 Japan GP - McLaren - Oscar Piastri - FP1.jpg', '2025年日本GPを走るオスカー・ピアストリ', 'Liauzh', 'CC BY-SA 4.0', ccBySa40, 'race', 'スパの再開直後に勝負を決めたピアストリの速度を表すため', '58% center', '64% 29%', .6),
+  photo(14, '2025 ImolaGP Lando Norris.jpg', '2025年イモラを走るランド・ノリスのマクラーレン', 'Buczkowiak94', 'CC BY 4.0', ccBy40, 'race', '一回停止で最後まで逃げたノリスの走りを示すため', '58% center', '63% 30%', .62),
+  photo(15, 'Isack Hadjar at the Melbourne Walk during the 2026 Australian Grand Prix (028A8749) (cropped).jpg', 'ファンの前を歩くアイザック・ハジャー', 'Yu Chu Chin', 'CC BY-SA 4.0', ccBySa40, 'person', '初表彰台で新しい名前が刻まれたハジャー本人を見せるため', '68% 28%', '55% 19%', .68),
+  photo(16, 'Max Verstappen 2025 Italian Grand Prix FP3.jpg', '2025年イタリアGPを走るマックス・フェルスタッペン', 'Eustace Bagge', 'CC BY 4.0', ccBy40, 'race', 'モンツァを史上最速級の平均速度で制した当該GP写真のため', '58% center', '64% 30%', .6),
+  photo(17, 'FIA F1 Imola 2025 No. 1 Verstappen.jpg', '2025年イモラで縁石を駆け抜けるマックス・フェルスタッペン', 'Jen Ross', 'CC BY 4.0', ccBy40, 'race', 'バクーで流れを反転させた王者の攻めを表すため', '58% center', '63% 30%', .62),
+  photo(18, '2025 Singapore GP - Mercedes - George Russell - FP1.jpg', '2025年シンガポールGPを走るジョージ・ラッセル', 'Liauzh', 'CC BY-SA 4.0', ccBySa40, 'race', 'シンガポールを独走したラッセルの当該GP写真のため', '58% center', '64% 30%', .62),
+  photo(19, '2025 Singapore GP - Red Bull - Max Verstappen - FP1.jpg', '2025年シンガポールGPを走るマックス・フェルスタッペン', 'Liauzh', 'CC BY-SA 4.0', ccBySa40, 'race', 'タイトル争いへ戻った王者の同時期の走行写真のため', '58% center', '64% 30%', .6),
+  photo(20, '2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 4015 by Stepro.jpg', '優勝後にエンジニアと喜ぶランド・ノリス', 'Steffen Prößdorf', 'CC BY-SA 4.0', ccBySa40, 'person', '選手権首位を奪い返したノリスの歓喜を表すため', '68% 30%', '55% 21%', .68),
+  photo(21, 'Kimi Antonelli at the 2025 US Grand Prix in Austin, TX (cropped).jpg', '2025年アメリカGPのガレージ前に立つキミ・アントネッリ', 'Kuyper', 'CC BY-SA 4.0', ccBySa40, 'person', '王者を抑えて二位を守った新人アントネッリ本人を示すため', '54% 26%', '50% 18%', .68),
+  photo(22, 'Las Vegas Grand Prix (54941206297) (cropped).jpg', '2025年ラスベガスGPで撮影されたランド・ノリスのマクラーレン', 'Tia Dufour / U.S. DHS', 'Public domain (U.S. DHS)', pdDhs, 'race', '失格で二台の得点が消えた当該ラスベガスGPのマクラーレンを示すため', '58% center', '62% 30%', .62),
+  photo(23, '2025 Japan GP - Red Bull - Max Verstappen - FP3.jpg', '2025年日本GPを走るマックス・フェルスタッペン', 'Liauzh', 'CC BY-SA 4.0', ccBySa40, 'race', 'カタールで王座争いを最終戦へつないだ勝者を示すため', '58% center', '64% 30%', .6),
+  photo(24, '2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3728 by Stepro.jpg', 'ドライバーズパレードに登場したランド・ノリス', 'Steffen Prößdorf', 'CC BY-SA 4.0', ccBySa40, 'person', '最終戦で世界王者となったノリス本人を最後の主役にするため', '68% 30%', '55% 20%', .66),
 ];
 
 const codas = [
@@ -62,6 +101,7 @@ const codas = [
 
 export const races: Race[] = raceChapters.map((race, index) => ({
   ...race,
+  ...racePhotos[index],
   story: `${race.story}${codas[index]}そして次の土地へ向かう旅は、もう静かに始まっていた。物語はまだ終わらない。`,
 }));
 

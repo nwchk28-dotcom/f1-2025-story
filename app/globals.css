@@ -46,6 +46,7 @@ h1 { margin:22px 0; max-width:950px; font-size:clamp(64px,10vw,154px); line-heig
 .podium li span { color:var(--red); margin-right:8px; }
 .race-story { max-width:680px; margin:0; color:#ddd9d2; font-size:clamp(14px,1.1vw,17px); line-height:2.15; letter-spacing:.035em; text-align:justify; }
 .photo-credit { margin-top:24px; color:#777; font:500 9px/1 var(--font-display),sans-serif; letter-spacing:.15em; }
+.photo-credit a { color:#aaa; text-underline-offset:3px; }
 .round-ghost { position:absolute; z-index:-1; right:3vw; bottom:-6vw; font:800 31vw/.8 var(--font-display),sans-serif; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.09); }
 .align-right .round-ghost { right:auto; left:-1vw; }
 .finale { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:8vw; padding:clamp(120px,18vh,220px) clamp(24px,9vw,145px); background:radial-gradient(circle at 15% 35%,#31100e 0,transparent 32%),#080808; }
@@ -69,7 +70,7 @@ footer { display:grid; grid-template-columns:1fr 2fr auto; gap:7vw; padding:70px
 .back-top { display:flex; align-items:center; gap:8px; align-self:start; color:#fff; font:500 10px/1 var(--font-display),sans-serif; letter-spacing:.15em; text-decoration:none; }
 @media (max-width:800px) {
   .progress-rail { display:none; } .menu-grid { grid-template-columns:1fr 1fr; gap:0 22px; } .prologue { grid-template-columns:1fr; gap:30px; min-height:auto; }
-  .race-section { min-height:120svh; align-items:flex-end; } .race-image { object-position:center; } .race-shade,.align-right .race-shade { background:linear-gradient(0deg,#050505 5%,rgba(5,5,5,.8) 50%,rgba(5,5,5,.12) 100%); }
+  .race-section { min-height:120svh; align-items:flex-end; } .race-image { object-position:var(--mobile-position,center)!important; } .race-shade,.align-right .race-shade { background:linear-gradient(0deg,#050505 5%,rgba(5,5,5,.8) 50%,rgba(5,5,5,.12) 100%); }
   .race-content,.align-right .race-content { width:auto; margin:0; padding:50vh 22px 70px; } .podium { flex-direction:column; } .podium li { padding:10px 0; border-bottom:1px solid rgba(255,255,255,.1); } .podium li:last-child { border:0; }
   .race-story { text-align:left; } .finale { grid-template-columns:1fr; } footer { grid-template-columns:1fr; }
 }
