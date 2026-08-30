@@ -30,8 +30,9 @@ h1 { margin:22px 0; max-width:950px; font-size:clamp(64px,10vw,154px); line-heig
 .lead { color:#d4d0ca; font-size:clamp(14px,1.4vw,19px); line-height:2; letter-spacing:.08em; }
 .start-link { margin-top:28px; display:inline-flex; align-items:center; gap:12px; padding-bottom:8px; text-decoration:none; font-size:13px; letter-spacing:.12em; border-bottom:1px solid rgba(255,255,255,.6); }
 .hero-number { position:absolute; z-index:1; right:-1vw; bottom:-8vw; font:800 37vw/.75 var(--font-display),sans-serif; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.1); }
-.prologue { min-height:78vh; display:grid; grid-template-columns:1fr 3fr 1.4fr; gap:6vw; align-items:start; padding:clamp(120px,18vh,210px) clamp(24px,8vw,130px); border-bottom:1px solid #191919; }
-.prologue-copy { margin:0; font-size:clamp(32px,4vw,68px); line-height:1.55; letter-spacing:-.04em; font-weight:700; }
+.prologue { min-height:78vh; display:grid; grid-template-columns:1fr 4fr 1.4fr; gap:6vw; align-items:start; padding:clamp(120px,18vh,210px) clamp(24px,8vw,130px); border-bottom:1px solid #191919; }
+.prologue-copy { margin:0; font-size:clamp(32px,3vw,52px); line-height:1.55; letter-spacing:-.04em; font-weight:700; }
+.prologue-copy span { display:inline-block; white-space:nowrap; }
 .prologue-note { margin:10px 0 0; color:#9f9b95; font-size:14px; line-height:2.1; }
 .race-section { min-height:118svh; position:relative; display:flex; align-items:center; overflow:hidden; isolation:isolate; }
 .race-image { z-index:-3; filter:saturate(.58) contrast(1.05); transform:scale(1.01); }
@@ -40,6 +41,7 @@ h1 { margin:22px 0; max-width:950px; font-size:clamp(64px,10vw,154px); line-heig
 .race-content { width:min(720px,76vw); margin-left:clamp(24px,9vw,145px); padding:110px 0; }
 .align-right .race-content { margin-left:auto; margin-right:clamp(60px,11vw,175px); }
 .race-content h2 { max-width:780px; margin:24px 0 15px; font-size:clamp(52px,7.4vw,108px); line-height:1.02; letter-spacing:-.06em; }
+.race-content h2 span { display:inline-block; white-space:nowrap; }
 .race-place { font:500 12px/1 var(--font-display),sans-serif; letter-spacing:.22em; color:#aaa; }
 .podium { display:flex; gap:0; padding:0; margin:40px 0 30px; list-style:none; border-top:1px solid rgba(255,255,255,.22); border-bottom:1px solid rgba(255,255,255,.22); }
 .podium li { flex:1; padding:14px 12px 14px 0; font:500 11px/1.3 var(--font-display),sans-serif; letter-spacing:.06em; }
@@ -69,10 +71,10 @@ footer { display:grid; grid-template-columns:1fr 2fr auto; gap:7vw; padding:70px
 .footer-copy a { color:#bbb; }
 .back-top { display:flex; align-items:center; gap:8px; align-self:start; color:#fff; font:500 10px/1 var(--font-display),sans-serif; letter-spacing:.15em; text-decoration:none; }
 @media (max-width:800px) {
-  .progress-rail { display:none; } .menu-grid { grid-template-columns:1fr 1fr; gap:0 22px; } .prologue { grid-template-columns:1fr; gap:30px; min-height:auto; }
+  .progress-rail { display:none; } .menu-grid { grid-template-columns:1fr 1fr; gap:0 22px; } .prologue { grid-template-columns:1fr; gap:30px; min-height:auto; } .prologue-copy { font-size:clamp(20px,5.2vw,42px); }
   .race-section { min-height:120svh; align-items:flex-end; } .race-image { object-position:var(--mobile-position,center)!important; } .race-shade,.align-right .race-shade { background:linear-gradient(0deg,#050505 5%,rgba(5,5,5,.8) 50%,rgba(5,5,5,.12) 100%); }
   .race-content,.align-right .race-content { width:auto; margin:0; padding:50vh 22px 70px; } .podium { flex-direction:column; } .podium li { padding:10px 0; border-bottom:1px solid rgba(255,255,255,.1); } .podium li:last-child { border:0; }
-  .race-story { text-align:left; } .finale { grid-template-columns:1fr; } footer { grid-template-columns:1fr; }
+  .race-content h2 { font-size:clamp(34px,10vw,50px); } .race-content h2.single-line { font-size:clamp(28px,8vw,40px); } .race-story { text-align:left; } .finale { grid-template-columns:1fr; } footer { grid-template-columns:1fr; }
 }
 @media (max-width:520px) { .hero-topline { left:20px; right:20px; } .hero-topline span:last-child { display:none; } .hero-copy { padding:0 22px 62px; } h1 { font-size:clamp(58px,20vw,86px); } .menu-grid { grid-template-columns:1fr; } .race-menu { padding:90px 24px 40px; } .finale-copy h2 { font-size:26vw; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }

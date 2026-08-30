@@ -5,6 +5,12 @@ import type { CSSProperties } from 'react';
 import { ArrowDown, ArrowUp, Flag, Menu, X } from 'lucide-react';
 import { driverStandings, races } from '@/lib/races';
 
+function RaceTitle({ title }: { title: string }) {
+  const separatorIndex = title.indexOf('、');
+  if (separatorIndex === -1) return <h2 className="single-line"><span>{title}</span></h2>;
+  return <h2><span>{title.slice(0, separatorIndex + 1)}</span><br /><span>{title.slice(separatorIndex + 1)}</span></h2>;
+}
+
 export default function SeasonStory() {
   const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -36,12 +42,12 @@ export default function SeasonStory() {
         <div className="hero-copy"><p className="eyebrow">FORMULA ONE / SEASON ARCHIVE</p><h1 id="season-title">速度は、<br />物語になる。</h1><p className="lead">2025年。24の都市、24の週末。<br />栄光と沈黙が交差した、一年の記録。</p><a className="start-link" href="#prologue">物語を読む <ArrowDown size={16} aria-hidden="true" /></a></div>
         <span className="hero-number" aria-hidden="true">25</span>
       </section>
-      <section className="prologue" id="prologue"><p className="section-kicker">PROLOGUE</p><p className="prologue-copy">王者の時代は続くのか。<br />それとも、新しい名前が刻まれるのか。</p><p className="prologue-note">75周年を迎えたF1。春の雨から砂漠の夜まで、答えは一周ごとに形を変えた。これは結果の一覧ではない。音と光、その間に生まれた決断を辿る、24章のシーズンストーリー。</p></section>
+      <section className="prologue" id="prologue"><p className="section-kicker">PROLOGUE</p><p className="prologue-copy"><span>王者の時代は続くのか。</span><br /><span>それとも、新しい名前が刻まれるのか。</span></p><p className="prologue-note">75周年を迎えたF1。春の雨から砂漠の夜まで、答えは一周ごとに形を変えた。これは結果の一覧ではない。音と光、その間に生まれた決断を辿る、24章のシーズンストーリー。</p></section>
       <div className="race-list">
         {races.map((race, index) => <article className={`race-section ${index % 2 ? 'align-right' : ''}`} id={`round-${String(race.round).padStart(2, '0')}`} data-round={race.round} key={race.slug}>
           {/* oxlint-disable-next-line next/no-img-element -- Vite static site with locally optimized imagery */}
           <img className="race-image" src={race.image} alt={race.imageAlt} loading={race.round > 2 ? 'lazy' : 'eager'} style={{ objectPosition: race.imagePosition, '--mobile-position': race.imagePositionMobile } as CSSProperties} /><div className="race-shade" style={{ opacity: Math.min(1, race.imageOverlay + .3) }} /><span className="round-ghost" aria-hidden="true">{String(race.round).padStart(2, '0')}</span>
-          <div className="race-content"><p className="eyebrow"><Flag size={13} aria-hidden="true" /> ROUND {String(race.round).padStart(2, '0')} · {race.date}</p><h2>{race.title}</h2><p className="race-place">{race.city} · {race.country}</p>
+          <div className="race-content"><p className="eyebrow"><Flag size={13} aria-hidden="true" /> ROUND {String(race.round).padStart(2, '0')} · {race.date}</p><RaceTitle title={race.title} /><p className="race-place">{race.city} · {race.country}</p>
             <ol className="podium" aria-label={`${race.city}グランプリ上位3名`}>{race.podium.map((driver, place) => <li key={driver}><span>0{place + 1}</span>{driver}</li>)}</ol>
             <p className="race-story">{race.story}</p><p className="photo-credit">PHOTO: <a href={race.imageSourceUrl} target="_blank" rel="noreferrer">{race.imageAuthor}</a> / Wikimedia Commons · <a href={race.imageLicenseUrl} target="_blank" rel="noreferrer">{race.imageLicense}</a></p></div>
         </article>)}
