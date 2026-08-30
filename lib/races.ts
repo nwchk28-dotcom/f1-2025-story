@@ -68,8 +68,8 @@ const racePhotos: RacePhoto[] = [
   photo(20, '2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 4015 by Stepro.jpg', '優勝後にエンジニアと喜ぶランド・ノリス', 'Steffen Prößdorf', 'CC BY-SA 4.0', ccBySa40, 'person', '選手権首位を奪い返したノリスの歓喜を表すため', '68% 30%', '55% 21%', .68),
   photo(21, 'Kimi Antonelli at the 2025 US Grand Prix in Austin, TX (cropped).jpg', '2025年アメリカGPのガレージ前に立つキミ・アントネッリ', 'Kuyper', 'CC BY-SA 4.0', ccBySa40, 'person', '王者を抑えて二位を守った新人アントネッリ本人を示すため', '54% 26%', '50% 18%', .68),
   photo(22, 'Las Vegas Grand Prix (54941206297) (cropped).jpg', '2025年ラスベガスGPで撮影されたランド・ノリスのマクラーレン', 'Tia Dufour / U.S. DHS', 'Public domain (U.S. DHS)', pdDhs, 'race', '失格で二台の得点が消えた当該ラスベガスGPのマクラーレンを示すため', '58% center', '62% 30%', .62),
-  photo(23, '2025 Japan GP - Red Bull - Max Verstappen - FP3.jpg', '2025年日本GPを走るマックス・フェルスタッペン', 'Liauzh', 'CC BY-SA 4.0', ccBySa40, 'race', 'カタールで王座争いを最終戦へつないだ勝者を示すため', '58% center', '64% 30%', .6),
-  photo(24, '2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3728 by Stepro.jpg', 'ドライバーズパレードに登場したランド・ノリス', 'Steffen Prößdorf', 'CC BY-SA 4.0', ccBySa40, 'person', '最終戦で世界王者となったノリス本人を最後の主役にするため', '68% 30%', '55% 20%', .66),
+  photo(23, 'FIA F1 Austria 2025 Nr. 1 Verstappen.jpg', '2025年オーストリアGPで通常リバリーのレッドブルRB21を走らせるマックス・フェルスタッペン', 'Lukas Raich', 'CC BY-SA 4.0', ccBySa40, 'race', '日本GP限定カラーを避け、カタール優勝者フェルスタッペンの通常リバリーの2025年型RB21を示すため', '58% center', '60% center', .6),
+  photo(24, '2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 4000 by Stepro.jpg', '表彰台でシャンパンを浴びながら勝利を喜ぶランド・ノリス', 'Steffen Prößdorf', 'CC BY-SA 4.0', ccBySa40, 'podium', '世界王者となった最終章を、ノリスが表彰台で喜ぶ姿で締めくくるため', '65% 35%', '78% 25%', .66),
 ];
 
 const codas = [
@@ -102,7 +102,7 @@ const codas = [
 export const races: Race[] = raceChapters.map((race, index) => ({
   ...race,
   ...racePhotos[index],
-  story: `${race.story}${codas[index]}そして次の土地へ向かう旅は、もう静かに始まっていた。物語はまだ終わらない。`,
+  story: `${race.story}${codas[index]}`,
 }));
 
 export const driverStandings = [
